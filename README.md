@@ -14,7 +14,7 @@
 
 <p align="center">
   <a href="https://linkedin.com/in/muadhkhan">LinkedIn</a> ·
-  <a href="https://muadhkhan.vercel.app">Website</a>
+  <a href="https://www.muadhkhan.dev/">Website</a>
 </p>
 
 <details open>
