@@ -17,8 +17,6 @@ Second-year computer science student at Toronto Metropolitan University (graduat
 performance engineering**: modern C++, concurrency, memory models and making code fast on real hardware. I like
 measuring things: every project below comes with benchmarks, sanitizer runs or a design review, not just code.
 
-Open to internships of any length in systems software, performance engineering and HPC.
-
 ## featured work
 
 <p>
