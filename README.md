@@ -38,6 +38,8 @@ measuring things: every project below comes with benchmarks, sanitizer runs or a
   </picture></a>
 </p>
 
+> **cleaner documentation and raw notes:** [muadhkhan.dev/writing/spsc-fifo](https://www.muadhkhan.dev/writing/spsc-fifo/)
+
 **[spsc lock-free fifo](https://github.com/McBoomer/spsc_lock_free)**: a single-producer, single-consumer queue in C++20
 built up from the CppCon 2023 talk and pushed past it.
 
