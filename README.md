@@ -96,4 +96,4 @@ low-latency C++ · benchmarking and profiling · operating systems and Linux int
 
 <br>
 
-<div align="center"><sub>muadh khan · markham, ontario · english, urdu, french &amp; arabic · built around curiosity for how software works under the hood</sub></div>
+<div align="center"><sub>muadh khan · markham, ontario · built around curiosity for how software works with hardware under the hood</sub></div>
