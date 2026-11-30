@@ -15,7 +15,7 @@
 
 Second-year computer science student at Toronto Metropolitan University (graduating 2029), focused on **systems and
 performance engineering**: modern C++, concurrency, memory models and making code fast on real hardware. I like
-measuring things: every project below comes with benchmarks, sanitizer runs or a design review, not just code.
+measuring things: the projects below comes with benchmarks, sanitizer runs or a design review, not just code.
 
 ## featured work
 
@@ -81,7 +81,7 @@ low-latency C++ · benchmarking and profiling · operating systems and Linux int
 ## right now
 
 - **Next:** a lock-free market-data pipeline in C++, racing a mutex/condition-variable baseline against an SPSC ring with p50/p99 latency
-- **Reading:** *A Tour of C++* (3rd ed.) and *The Art of Writing Efficient Programs*
+- **Reading:** *OSTEP* and *The Art of Writing Efficient Programs*
 - **Studying:** CPS393 Unix, C & C++ · done: CPS305 Data Structures & Algorithms, MTH108 Linear Algebra (4.0/4.33)
 - **Working:** integrating agentic AI into résumé field parsing for job matching at HiTech Clouds
 - **Practising:** data structures and algorithms in C++ and Python, daily
