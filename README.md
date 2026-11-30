@@ -82,12 +82,11 @@ low-latency C++ · benchmarking and profiling · operating systems and Linux int
 
 - **Next:** a lock-free market-data pipeline in C++, racing a mutex/condition-variable baseline against an SPSC ring with p50/p99 latency
 - **Reading:** *OSTEP* and *The Art of Writing Efficient Programs*
-- **Studying:** CPS393 Unix, C & C++ · done: CPS305 Data Structures & Algorithms, MTH108 Linear Algebra (4.0/4.33)
-- **Working:** integrating agentic AI into résumé field parsing for job matching at HiTech Clouds
+- **Working:** resume parsing for job matching at HiTech Clouds
 - **Practising:** data structures and algorithms in C++ and Python, daily
 
 <details>
-<summary><b>more projects</b></summary>
+<summary><b>old projects</b></summary>
 <br>
 
 - **[TumorVision-AI](https://github.com/McBoomer/TumorVision-AI)**: brain MRI tumour classification with convolutional neural networks in TensorFlow.
