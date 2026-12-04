@@ -1,9 +1,6 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-  <img src="assets/banner-light.svg" alt="muadh khan: systems and performance engineering in c++ and cuda, computer science at toronto metropolitan university" width="880">
-</picture>
+<img src="assets/banner.gif" alt="muadh khan: systems and performance engineering in c++ and cuda, computer science at toronto metropolitan university" width="880">
 
 <br>
 
@@ -18,25 +15,15 @@ muadh khan, second year cs student at tmu (grad 2029). i like systems performanc
 ## repos
 
 </div>
-  <a href="https://github.com/McBoomer/cuda_h2d_ring"><picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/card-h2d-dark.svg">
-    <img src="assets/card-h2d-light.svg" alt="h2d: lock-free cpu to gpu work queue over pcie, in progress" width="49%">
-  </picture></a>
-  <a href="https://github.com/McBoomer/spsc_lock_free"><picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/card-spsc-dark.svg">
-    <img src="assets/card-spsc-light.svg" alt="spsc lock-free fifo: wait-free c++20 queue, 3.39b items/s" width="49%">
-  </picture></a>
-  <a href="https://github.com/ROCm/rocm-systems/pull/17170"><picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/card-rocm-dark.svg">
-    <img src="assets/card-rocm-light.svg" alt="rocm contribution: rocjitsu runtime log level and group filtering, +508 / -28 lines, merged" width="49%">
-  </picture></a>
-  <a href="https://github.com/McBoomer/royal-bank-of-canada-fraud-detection-ats"><picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/card-rbc-dark.svg">
-    <img src="assets/card-rbc-light.svg" alt="rbc fraud investigation trainer: team design for an ai-assisted training simulator" width="49%">
-  </picture></a>
+
+<p align="center">
+  <a href="https://github.com/McBoomer/cuda_h2d_ring"><img src="assets/card-cuda_h2d_ring.gif" alt="cuda_h2d_ring: lock-free cpu to gpu work queue over pcie, in progress" width="49%"></a>
+  <a href="https://github.com/McBoomer/spsc_lock_free"><img src="assets/card-spsc.gif" alt="spsc lock-free fifo: wait-free c++20 queue, 3.39b items/s" width="49%"></a>
+  <a href="https://github.com/ROCm/rocm-systems/pull/17170"><img src="assets/card-rocm.gif" alt="rocm contribution: rocjitsu runtime log level and group filtering, +508 / -28 lines, merged" width="49%"></a>
+  <a href="https://github.com/McBoomer/royal-bank-of-canada-fraud-detection-ats"><img src="assets/card-rbc.gif" alt="rbc fraud investigation trainer: team design for an ai-assisted training simulator" width="49%"></a>
 </p>
 
-**[h2d](https://github.com/McBoomer/h2d)** *(in progress)*: a lock-free host-to-device work queue in C++20 and CUDA.
+**[cuda_h2d_ring](https://github.com/McBoomer/cuda_h2d_ring)** *(in progress)*: a lock-free host-to-device work queue in C++20 and CUDA.
 The CPU writes batches into a ring in pinned, mapped host memory, and a persistent GPU warp reads them straight over
 PCIe, so there's no copy and no kernel launch per batch.
 
@@ -95,7 +82,7 @@ GPU programming and CPU–GPU communication · low-latency C++ · benchmarking a
 
 ## right now
 
-- **Building:** h2d, getting it ready for its first run on an H100
+- **Building:** cuda_h2d_ring, getting it ready for its first run on an H100
 - **Reading:** *Operating Systems: Three Easy Pieces* and *C++ Concurrency in Action*
 - **Working:** resume parsing for job matching at HiTech Clouds
 - **Practising:** data structures and algorithms in C++ and Python, daily
