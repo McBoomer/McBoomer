@@ -25,7 +25,7 @@ not just source.
 ## featured work
 
 <p>
-  <a href="https://github.com/McBoomer/h2d"><picture>
+  <a href="https://github.com/McBoomer/cuda_h2d_ring"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/card-h2d-dark.svg">
     <img src="assets/card-h2d-light.svg" alt="h2d: lock-free cpu to gpu work queue over pcie, in progress" width="49%">
   </picture></a>
