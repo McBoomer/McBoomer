@@ -11,13 +11,13 @@
 
 </div>
 
-<br>
+<div align="center">
 
 muadh khan, second year cs student at tmu (grad 2029). i like systems performance in C++ and CUDA, concurrency and memory.
 
 ## repos
 
-<p>
+</div>
   <a href="https://github.com/McBoomer/cuda_h2d_ring"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/card-h2d-dark.svg">
     <img src="assets/card-h2d-light.svg" alt="h2d: lock-free cpu to gpu work queue over pcie, in progress" width="49%">
