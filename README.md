@@ -13,15 +13,9 @@
 
 <br>
 
-I'm Muadh, a second-year computer science student at Toronto Metropolitan University (graduating 2029). I work on
-**systems and performance**: C++ and CUDA, concurrency, memory models, and the question of why the same code runs
-fast on one machine and slow on another.
+muadh khan, second year cs student at tmu (grad 2029). i like systems performance in C++ and CUDA, concurrency and memory.
 
-Most of my projects start with a number I don't believe yet, like how many items two cores can actually pass between
-them, and end once I can prove it. So everything below comes with benchmarks, sanitizer runs or a merged code review,
-not just source.
-
-## featured work
+## repos
 
 <p>
   <a href="https://github.com/McBoomer/cuda_h2d_ring"><picture>
@@ -118,4 +112,4 @@ GPU programming and CPU–GPU communication · low-latency C++ · benchmarking a
 
 <br>
 
-<div align="center"><sub>muadh khan · markham, ontario · usually somewhere between the cpu and the gpu</sub></div>
+<div align="center"><sub>muadh khan · toronto, ontario · yes, this readme is ai generated, not the repos tho</sub></div>
