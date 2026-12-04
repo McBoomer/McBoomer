@@ -92,7 +92,6 @@ doorbell polling) to stderr nonstop whenever trace groups were compiled in, whic
   <img src="https://img.shields.io/badge/ROCm-dbe9ff?style=flat-square&logo=amd&logoColor=2230b0" alt="ROCm">
   <img src="https://img.shields.io/badge/Sanitizers-TSan%20·%20ASan%20·%20UBSan-dbe9ff?style=flat-square&labelColor=dbe9ff" alt="Sanitizers: TSan, ASan, UBSan">
   <img src="https://img.shields.io/badge/Git-dbe9ff?style=flat-square&logo=git&logoColor=2230b0" alt="Git">
-  <img src="https://img.shields.io/badge/Node.js-dbe9ff?style=flat-square&logo=nodedotjs&logoColor=2230b0" alt="Node.js">
   <img src="https://img.shields.io/badge/TensorFlow-dbe9ff?style=flat-square&logo=tensorflow&logoColor=2230b0" alt="TensorFlow">
   <img src="https://img.shields.io/badge/pandas%20·%20matplotlib-dbe9ff?style=flat-square&logo=pandas&logoColor=2230b0" alt="pandas and matplotlib">
 </p>
