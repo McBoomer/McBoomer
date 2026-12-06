@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.gif" alt="muadh khan: systems and performance engineering in c++ and cuda, computer science at toronto metropolitan university" width="880">
+<img src="assets/banner.gif" alt="muadh khan: systems and performance engineering in c++, gpus, cuda, computer science at toronto metropolitan university" width="880">
 
 <br>
 
@@ -10,7 +10,7 @@
 
 <div align="center">
 
-muadh khan, second year cs student at tmu (grad 2029). i like systems performance in C++ and CUDA, concurrency and memory.
+muadh khan, second year cs student at tmu (grad 2029). i like systems performance in C++, CUDA, concurrency and high performance computing.
 
 ## repos
 
