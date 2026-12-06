@@ -101,4 +101,4 @@ GPU programming and CPU–GPU communication · low-latency C++ · benchmarking a
 
 <br>
 
-<div align="center"><sub>muadh khan · toronto, ontario · yes, this readme is ai generated, not the repos tho</sub></div>
+<div align="center"><sub>muadh khan · toronto, ontario</sub></div>
