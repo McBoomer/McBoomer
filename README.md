@@ -28,10 +28,11 @@ The CPU writes batches into a ring in pinned, mapped host memory, and a persiste
 PCIe, so there's no copy and no kernel launch per batch.
 
 - grew out of the spsc fifo below: same cached cursors and padding, now with a 256-byte control block both sides share
+- the shared counters are plain `uint64_t`s, accessed through `std::atomic_ref` on the CPU and system-scope `cuda::atomic_ref` on the GPU
 - every counter has exactly one writer, so no atomic read-modify-write ever has to cross the PCIe bus
-- system-scope acquire/release on the GPU side (`cuda::atomic_ref`), to be confirmed in the generated PTX before any GPU time
-- the GPU's consumer loop runs on the CPU under ThreadSanitizer first, where planted ordering bugs get caught
-- next: benchmarks on an H100 against copy + launch and CUDA Graphs, to find the batch size where each approach wins
+- the ordering is verified in the generated PTX: `ld.acquire.sys` / `st.release.sys` exactly where the design needs them
+- every run is checked end to end with checksums, and a watchdog stops a wrong or stalled transfer instead of hanging
+- next: benchmarks and Nsight profiles on an H100 against copy + launch and CUDA Graphs, to find the batch size where each approach wins
 
 **[spsc lock-free fifo](https://github.com/McBoomer/spsc_lock_free)**: a single-producer, single-consumer queue in C++20,
 built up from the CppCon 2023 talk and pushed past it.
@@ -59,22 +60,23 @@ doorbell polling) to stderr nonstop whenever trace groups were compiled in, whic
 ## toolbox
 
 <p>
-  <img src="https://img.shields.io/badge/C%2B%2B-1b2a8a?style=flat-square&logo=cplusplus&logoColor=8fe3f5" alt="C++">
-  <img src="https://img.shields.io/badge/C-1b2a8a?style=flat-square&logo=c&logoColor=8fe3f5" alt="C">
-  <img src="https://img.shields.io/badge/CUDA-1b2a8a?style=flat-square&logo=nvidia&logoColor=8fe3f5" alt="CUDA">
-  <img src="https://img.shields.io/badge/Python-1b2a8a?style=flat-square&logo=python&logoColor=8fe3f5" alt="Python">
-  <img src="https://img.shields.io/badge/Java-1b2a8a?style=flat-square&logo=openjdk&logoColor=8fe3f5" alt="Java">
-  <img src="https://img.shields.io/badge/Bash-1b2a8a?style=flat-square&logo=gnubash&logoColor=8fe3f5" alt="Bash">
+  <img src="https://img.shields.io/badge/C%2B%2B-0a1f38?style=flat-square&logo=cplusplus&logoColor=7cc8f0" alt="C++">
+  <img src="https://img.shields.io/badge/C-0a1f38?style=flat-square&logo=c&logoColor=7cc8f0" alt="C">
+  <img src="https://img.shields.io/badge/CUDA-0a1f38?style=flat-square&logo=nvidia&logoColor=7cc8f0" alt="CUDA">
+  <img src="https://img.shields.io/badge/Python-0a1f38?style=flat-square&logo=python&logoColor=7cc8f0" alt="Python">
+  <img src="https://img.shields.io/badge/Java-0a1f38?style=flat-square&logo=openjdk&logoColor=7cc8f0" alt="Java">
+  <img src="https://img.shields.io/badge/Bash-0a1f38?style=flat-square&logo=gnubash&logoColor=7cc8f0" alt="Bash">
   <br>
-  <img src="https://img.shields.io/badge/Linux-dbe9ff?style=flat-square&logo=linux&logoColor=2230b0" alt="Linux">
-  <img src="https://img.shields.io/badge/GCC-dbe9ff?style=flat-square&logo=gnu&logoColor=2230b0" alt="GCC">
-  <img src="https://img.shields.io/badge/Clang-dbe9ff?style=flat-square&logo=llvm&logoColor=2230b0" alt="Clang">
-  <img src="https://img.shields.io/badge/CMake-dbe9ff?style=flat-square&logo=cmake&logoColor=2230b0" alt="CMake">
-  <img src="https://img.shields.io/badge/ROCm-dbe9ff?style=flat-square&logo=amd&logoColor=2230b0" alt="ROCm">
-  <img src="https://img.shields.io/badge/Sanitizers-TSan%20·%20ASan%20·%20UBSan-dbe9ff?style=flat-square&labelColor=dbe9ff" alt="Sanitizers: TSan, ASan, UBSan">
-  <img src="https://img.shields.io/badge/Git-dbe9ff?style=flat-square&logo=git&logoColor=2230b0" alt="Git">
-  <img src="https://img.shields.io/badge/TensorFlow-dbe9ff?style=flat-square&logo=tensorflow&logoColor=2230b0" alt="TensorFlow">
-  <img src="https://img.shields.io/badge/pandas%20·%20matplotlib-dbe9ff?style=flat-square&logo=pandas&logoColor=2230b0" alt="pandas and matplotlib">
+  <img src="https://img.shields.io/badge/Linux-13304f?style=flat-square&logo=linux&logoColor=a9c9e6" alt="Linux">
+  <img src="https://img.shields.io/badge/GCC-13304f?style=flat-square&logo=gnu&logoColor=a9c9e6" alt="GCC">
+  <img src="https://img.shields.io/badge/Clang-13304f?style=flat-square&logo=llvm&logoColor=a9c9e6" alt="Clang">
+  <img src="https://img.shields.io/badge/CMake-13304f?style=flat-square&logo=cmake&logoColor=a9c9e6" alt="CMake">
+  <img src="https://img.shields.io/badge/ROCm-13304f?style=flat-square&logo=amd&logoColor=a9c9e6" alt="ROCm">
+  <img src="https://img.shields.io/badge/Nsight-13304f?style=flat-square&logo=nvidia&logoColor=a9c9e6" alt="Nsight">
+  <img src="https://img.shields.io/badge/Sanitizers-TSan%20·%20ASan%20·%20UBSan-13304f?style=flat-square&labelColor=0a1f38" alt="Sanitizers: TSan, ASan, UBSan">
+  <img src="https://img.shields.io/badge/Git-13304f?style=flat-square&logo=git&logoColor=a9c9e6" alt="Git">
+  <img src="https://img.shields.io/badge/TensorFlow-13304f?style=flat-square&logo=tensorflow&logoColor=a9c9e6" alt="TensorFlow">
+  <img src="https://img.shields.io/badge/pandas%20·%20matplotlib-13304f?style=flat-square&logo=pandas&logoColor=a9c9e6" alt="pandas and matplotlib">
 </p>
 
 **Interested in:** CPU architecture and cache behaviour · memory models and atomics · lock-free data structures ·
@@ -82,9 +84,9 @@ GPU programming and CPU–GPU communication · low-latency C++ · benchmarking a
 
 ## right now
 
-- **Building:** cuda_h2d_ring, getting it ready for its first run on an H100
+- **Building:** cuda_h2d_ring: compiles, ordering checked in the PTX, first H100 run next
 - **Reading:** *Operating Systems: Three Easy Pieces* and *C++ Concurrency in Action*
-- **Working:** resume parsing for job matching at HiTech Clouds
+- **Learning:** modern C++ through learncpp, and GPU architecture through *Programming Massively Parallel Processors*
 - **Practising:** data structures and algorithms in C++ and Python, daily
 
 <details>
